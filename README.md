@@ -1,87 +1,91 @@
 # ConectaRD
 
-**Sistema digital para facilitar el acceso y seguimiento de trámites gubernamentales.**
+**Una propuesta para hacer trámites del Gobierno de forma más fácil y sin tantos viajes.**
 
-## Descripción
+## ¿De qué trata?
 
-ConectaRD es un proyecto desarrollado para la asignatura Ingeniería de Software I de la Universidad Abierta para Adultos (UAPA). Busca facilitar la realización y el seguimiento de trámites gubernamentales mediante una plataforma digital, reduciendo la necesidad de desplazamientos y permitiendo que los ciudadanos consulten información, realicen solicitudes y conozcan el estado de sus trámites.
+ConectaRD es un proyecto que estoy trabajando para la asignatura Ingeniería de Software I de la UAPA. La idea es que las personas puedan consultar información sobre trámites gubernamentales y hacer seguimiento a sus solicitudes desde una plataforma digital, sin tener que trasladarse tantas veces a una institución.
 
 ## Objetivo
 
-Facilitar el acceso y seguimiento de trámites gubernamentales mediante una plataforma digital que permita consultar requisitos, realizar solicitudes, dar seguimiento a los trámites y obtener documentos cuando estén disponibles.
+Ayudar a las personas a conocer los requisitos de un trámite, enviar solicitudes, revisar cómo van y descargar sus documentos cuando estén disponibles.
 
-## Usuarios principales
+## ¿Quiénes usarían el sistema?
 
-- **Ciudadano / usuario final:** consulta requisitos, realiza solicitudes, efectúa pagos cuando corresponde, consulta el estado de sus solicitudes y descarga documentos disponibles.
-- **Funcionario de la institución:** participa en la gestión y procesamiento de las solicitudes realizadas mediante el sistema.
+- **Ciudadanos:** consultar requisitos, hacer solicitudes, revisar el estado de sus trámites y descargar documentos.
+- **Funcionarios:** revisar y dar seguimiento a las solicitudes recibidas.
 
-## Funcionalidades principales
+## Funciones principales
 
-- Consultar requisitos de los trámites.
-- Realizar solicitudes de manera digital.
-- Realizar pagos cuando el trámite lo requiera.
+- Consultar qué se necesita para realizar un trámite.
+- Enviar solicitudes por internet.
+- Realizar pagos cuando sean necesarios.
 - Consultar el estado de una solicitud.
-- Recibir notificaciones sobre actualizaciones relevantes.
-- Descargar documentos disponibles.
+- Recibir avisos cuando haya cambios importantes.
+- Descargar documentos cuando estén disponibles.
 
-## Arquitectura seleccionada
+## ¿Cómo estaría organizado?
 
-La arquitectura inicial seleccionada para ConectaRD es una **arquitectura por capas**, basada en el principio de **separación de responsabilidades**.
+Para ConectaRD se eligió una **arquitectura por capas**. En palabras sencillas, esto significa separar el sistema por partes para que cada una tenga su propia responsabilidad.
 
-La propuesta contempla estas partes:
+- **Frontend:** es la parte que ve y utiliza la persona. Aquí se mostraría la información y se llenarían los formularios.
+- **Backend:** recibe las solicitudes, revisa los datos y se encarga de procesar lo que pide el usuario.
+- **Base de datos:** guarda la información de los ciudadanos, trámites y solicitudes.
+- **Servicio de pago:** se usaría cuando un trámite necesite un pago.
 
-- **Frontend:** interfaz con la que interactúan los ciudadanos y funcionarios. Presenta la información, recibe los datos y muestra las respuestas del sistema.
-- **Backend:** procesa las solicitudes recibidas, aplica las reglas del negocio y coordina el acceso a la información.
-- **Base de datos:** almacena la información necesaria para gestionar ciudadanos, trámites y solicitudes.
-- **Servicio externo de pago:** se contempla para los trámites que requieran un pago.
+### ¿Cómo se comunicarían?
 
-### Organización y comunicación entre frontend y backend
+El frontend enviaría la información al backend. Este la revisaría y, cuando haga falta, consultaría la base de datos. Después, enviaría una respuesta para que el usuario vea el resultado.
 
-En la organización propuesta, el frontend enviará las solicitudes al backend mediante una interfaz de comunicación definida (por ejemplo, una API). El backend validará y procesará la información y, cuando sea necesario, consultará o actualizará la base de datos. Luego devolverá una respuesta al frontend para mostrar el resultado al usuario.
+La idea es que el frontend no trabaje directamente con la base de datos. Cada parte tendría su función y así sería más fácil organizar el sistema.
 
-El frontend no accederá directamente a la base de datos; el acceso a los datos corresponderá al backend. La integración con el servicio de pago deberá contemplar respuestas de éxito, rechazo o indisponibilidad del servicio.
+**Importante:** esta es la forma en que se propone organizar ConectaRD. No significa que todas estas partes estén programadas o funcionando todavía.
 
-**Nota:** esta sección describe la arquitectura propuesta para el proyecto; no significa que el frontend, el backend, la base de datos o la integración de pagos ya estén implementados.
+## Diagramas del sistema
 
-## Modelado del sistema
-
-Durante el desarrollo se elaboraron los siguientes modelos utilizando Visual Paradigm Online:
+Para representar y entender mejor la propuesta se trabajaron estos diagramas en Visual Paradigm Online:
 
 - Diagrama de casos de uso.
 - Diagrama de clases.
 - Diagrama de secuencia.
 - Diagrama de actividades.
-- Diagrama arquitectónico.
+- Diagrama de arquitectura.
 
-## Diseño de interfaz
+## Diseño de las pantallas
 
-El diseño visual de ConectaRD fue elaborado en **Figma**, donde se representan las principales pantallas y elementos de interacción de la propuesta.
+El diseño de la interfaz se trabajó en **Figma**, donde se prepararon las pantallas y la forma en que las personas interactuarían con la plataforma.
 
-## Gestión y seguimiento del proyecto
+## Organización del trabajo
 
-GitHub se utiliza para organizar y documentar el trabajo mediante:
+Estoy utilizando GitHub para llevar el control del proyecto:
 
-- **GitHub Projects:** organización y seguimiento de tareas por estado.
-- **GitHub Issues:** registro de historias de usuario, decisiones de arquitectura y tareas de seguimiento.
+- **GitHub Projects:** organizar las tareas y ver en qué estado se encuentran.
+- **GitHub Issues:** guardar las historias de usuario, decisiones y tareas que hay que revisar o completar.
 
-Las Issues #1 a #6, correspondientes a las cinco historias de usuario y a la definición de la arquitectura inicial, están cerradas. Las Issues #7 a #10 se registraron como tareas futuras para completar la documentación técnica, definir el modelo de datos, establecer criterios de validación y manejo de errores, y planificar las pruebas y la recuperación ante fallos.
+Las Issues #1 a #6 están cerradas. Incluyen las cinco historias de usuario y la decisión de utilizar una arquitectura por capas.
+
+Las Issues #7 a #10 quedaron abiertas como tareas pendientes:
+- Definir mejor la organización del frontend y backend.
+- Diseñar el modelo de datos.
+- Establecer las validaciones y el manejo de errores.
+- Definir las pruebas y qué hacer si ocurre una falla.
 
 ## Herramientas utilizadas
 
-- GitHub
-- GitHub Projects
-- GitHub Issues
-- Visual Paradigm Online
-- Figma
+- GitHub y GitHub Projects.
+- GitHub Issues.
+- Visual Paradigm Online.
+- Figma.
 
-## Estado actual del proyecto
+## Estado actual
 
-ConectaRD cuenta con requisitos e historias de usuario documentados, modelos UML, una arquitectura inicial por capas, un diseño de interfaz en Figma y seguimiento de tareas mediante GitHub Projects. La etapa actual se centra en consolidar la documentación y definir aspectos técnicos que servirán de base para futuras etapas de desarrollo.
+Hasta ahora, ConectaRD tiene sus requisitos e historias de usuario, los diagramas principales, una propuesta de arquitectura por capas y el diseño de las pantallas en Figma. También se está organizando el trabajo en GitHub.
 
-El repositorio reúne evidencias del trabajo realizado durante la asignatura Ingeniería de Software I. Las funcionalidades descritas son parte de la propuesta del sistema y no deben interpretarse como funcionalidades ya implementadas.
+El próximo paso es completar la documentación técnica y definir mejor cómo se organizarían los datos, las validaciones y las pruebas antes de avanzar con el desarrollo.
+
+Este proyecto forma parte de las actividades de Ingeniería de Software I en la UAPA. Las funciones descritas son parte de la propuesta y no se presentan como funciones ya programadas.
 
 ## Autor
 
-**Hannel Sánchez**
-
-**Ingeniería de Software I — UAPA**
+**Hannel Sánchez**  
+Ingeniería de Software I — UAPA
