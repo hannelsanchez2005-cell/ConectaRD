@@ -4,36 +4,44 @@
 
 ## Descripción
 
-ConectaRD es un proyecto desarrollado para la asignatura Ingeniería de Software I de la Universidad Abierta para Adultos (UAPA). El sistema busca facilitar la realización y seguimiento de trámites gubernamentales mediante una plataforma digital, reduciendo la necesidad de desplazamientos y ayudando al ciudadano a consultar información, realizar solicitudes y conocer el estado de sus trámites.
+ConectaRD es un proyecto desarrollado para la asignatura Ingeniería de Software I de la Universidad Abierta para Adultos (UAPA). Busca facilitar la realización y el seguimiento de trámites gubernamentales mediante una plataforma digital, reduciendo la necesidad de desplazamientos y permitiendo que los ciudadanos consulten información, realicen solicitudes y conozcan el estado de sus trámites.
 
 ## Objetivo
 
-Facilitar el acceso y seguimiento de trámites gubernamentales mediante una plataforma digital que permita a los ciudadanos consultar requisitos, realizar solicitudes, dar seguimiento a sus trámites y obtener los documentos correspondientes cuando estén disponibles.
+Facilitar el acceso y seguimiento de trámites gubernamentales mediante una plataforma digital que permita consultar requisitos, realizar solicitudes, dar seguimiento a los trámites y obtener documentos cuando estén disponibles.
 
 ## Usuarios principales
 
-- **Ciudadano / usuario final:** consulta requisitos, realiza solicitudes, realiza pagos cuando corresponde, consulta el estado de sus solicitudes y descarga documentos.
+- **Ciudadano / usuario final:** consulta requisitos, realiza solicitudes, efectúa pagos cuando corresponde, consulta el estado de sus solicitudes y descarga documentos disponibles.
 - **Funcionario de la institución:** participa en la gestión y procesamiento de las solicitudes realizadas mediante el sistema.
 
 ## Funcionalidades principales
 
-- Consulta de requisitos de los trámites.
-- Realización de solicitudes de manera digital.
-- Realización de pagos cuando el trámite lo requiere.
-- Consulta del estado de una solicitud.
-- Notificaciones sobre actualizaciones relevantes.
-- Descarga de documentos disponibles.
+- Consultar requisitos de los trámites.
+- Realizar solicitudes de manera digital.
+- Realizar pagos cuando el trámite lo requiera.
+- Consultar el estado de una solicitud.
+- Recibir notificaciones sobre actualizaciones relevantes.
+- Descargar documentos disponibles.
 
-## Arquitectura
+## Arquitectura seleccionada
 
-La arquitectura inicial seleccionada para ConectaRD es una **arquitectura por capas**, aplicando el principio de **separación de responsabilidades**.
+La arquitectura inicial seleccionada para ConectaRD es una **arquitectura por capas**, basada en el principio de **separación de responsabilidades**.
 
-La estructura contempla:
+La propuesta contempla estas partes:
 
-- **Frontend:** interfaz de usuario.
-- **Backend:** lógica de negocio, servicios y acceso a datos.
-- **Base de datos:** almacenamiento de la información del sistema.
-- **Servicio de pago:** servicio externo utilizado cuando un trámite requiere un pago.
+- **Frontend:** interfaz con la que interactúan los ciudadanos y funcionarios. Presenta la información, recibe los datos y muestra las respuestas del sistema.
+- **Backend:** procesa las solicitudes recibidas, aplica las reglas del negocio y coordina el acceso a la información.
+- **Base de datos:** almacena la información necesaria para gestionar ciudadanos, trámites y solicitudes.
+- **Servicio externo de pago:** se contempla para los trámites que requieran un pago.
+
+### Organización y comunicación entre frontend y backend
+
+En la organización propuesta, el frontend enviará las solicitudes al backend mediante una interfaz de comunicación definida (por ejemplo, una API). El backend validará y procesará la información y, cuando sea necesario, consultará o actualizará la base de datos. Luego devolverá una respuesta al frontend para mostrar el resultado al usuario.
+
+El frontend no accederá directamente a la base de datos; el acceso a los datos corresponderá al backend. La integración con el servicio de pago deberá contemplar respuestas de éxito, rechazo o indisponibilidad del servicio.
+
+**Nota:** esta sección describe la arquitectura propuesta para el proyecto; no significa que el frontend, el backend, la base de datos o la integración de pagos ya estén implementados.
 
 ## Modelado del sistema
 
@@ -45,18 +53,18 @@ Durante el desarrollo se elaboraron los siguientes modelos utilizando Visual Par
 - Diagrama de actividades.
 - Diagrama arquitectónico.
 
-## Gestión del proyecto
-
-GitHub se utiliza para organizar y dar seguimiento al proyecto mediante:
-
-- **GitHub Projects:** organización y seguimiento de tareas.
-- **GitHub Issues:** documentación y seguimiento de historias de usuario y decisiones del proyecto.
-
-Actualmente, las Issues registradas para las cinco historias de usuario y la definición de la arquitectura inicial se encuentran cerradas.
-
 ## Diseño de interfaz
 
-El diseño visual de ConectaRD fue elaborado en **Figma**, donde se representan las principales pantallas y elementos de interacción del sistema.
+El diseño visual de ConectaRD fue elaborado en **Figma**, donde se representan las principales pantallas y elementos de interacción de la propuesta.
+
+## Gestión y seguimiento del proyecto
+
+GitHub se utiliza para organizar y documentar el trabajo mediante:
+
+- **GitHub Projects:** organización y seguimiento de tareas por estado.
+- **GitHub Issues:** registro de historias de usuario, decisiones de arquitectura y tareas de seguimiento.
+
+Las Issues #1 a #6, correspondientes a las cinco historias de usuario y a la definición de la arquitectura inicial, están cerradas. Las Issues #7 a #10 se registraron como tareas futuras para completar la documentación técnica, definir el modelo de datos, establecer criterios de validación y manejo de errores, y planificar las pruebas y la recuperación ante fallos.
 
 ## Herramientas utilizadas
 
@@ -66,11 +74,11 @@ El diseño visual de ConectaRD fue elaborado en **Figma**, donde se representan 
 - Visual Paradigm Online
 - Figma
 
-## Estado del proyecto
+## Estado actual del proyecto
 
-El proyecto cuenta con requisitos definidos, historias de usuario, modelos UML, una arquitectura inicial por capas, gestión de tareas mediante GitHub Projects y un diseño de interfaz en Figma.
+ConectaRD cuenta con requisitos e historias de usuario documentados, modelos UML, una arquitectura inicial por capas, un diseño de interfaz en Figma y seguimiento de tareas mediante GitHub Projects. La etapa actual se centra en consolidar la documentación y definir aspectos técnicos que servirán de base para futuras etapas de desarrollo.
 
-Este repositorio forma parte de las evidencias técnicas utilizadas para documentar el desarrollo de ConectaRD durante la asignatura Ingeniería de Software I.
+El repositorio reúne evidencias del trabajo realizado durante la asignatura Ingeniería de Software I. Las funcionalidades descritas son parte de la propuesta del sistema y no deben interpretarse como funcionalidades ya implementadas.
 
 ## Autor
 
