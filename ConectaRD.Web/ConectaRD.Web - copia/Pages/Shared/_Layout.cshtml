@@ -1,0 +1,43 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ConectaRD</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header class="conecta-header">
+        <a class="brand" asp-page="/Index">ConectaRD</a>
+
+        <nav class="main-nav">
+            <a class="active" asp-page="/Index">Inicio</a>
+            <a href="#">Trámites</a>
+            <a href="#">Información</a>
+            <a href="#">Contacto</a>
+        </nav>
+
+        <div class="header-icons">
+            <span title="Notificaciones">♧</span>
+            <span title="Perfil">♙</span>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="conecta-footer">
+        <p>© 2026 ConectaRD. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

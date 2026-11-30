@@ -1,0 +1,244 @@
+
+/* =========================================
+   CONECTARD - ESTILOS PRINCIPALES
+   ========================================= */
+
+:root {
+    --primary: #2860ed;
+    --primary-hover: #1e4fc5;
+    --background: #f7f9fc;
+    --white: #ffffff;
+    --text: #202b40;
+    --secondary: #64748b;
+    --border: #cbd5e1;
+    --success: #07883e;
+    --success-bg: #dcfce7;
+}
+
+html {
+    font-size: 16px;
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Encabezado */
+
+.conecta-header {
+    height: 88px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    border-bottom: 1px solid #e5eaf1;
+}
+
+.brand {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+    .main-nav a {
+        color: var(--secondary);
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+        .main-nav a.active,
+        .main-nav a:hover {
+            color: var(--primary);
+        }
+
+.header-icons {
+    display: flex;
+    gap: 22px;
+    font-size: 27px;
+    color: var(--secondary);
+}
+
+/* Contenido principal */
+
+.content {
+    max-width: 1050px;
+    margin: 48px auto;
+    padding: 0 24px;
+}
+
+    .content h1 {
+        font-size: 38px;
+        margin: 0 0 4px;
+        font-weight: 700;
+    }
+
+.subtitle {
+    color: var(--secondary);
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+/* Buscador */
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+}
+
+    .search-form input {
+        width: 100%;
+        max-width: 640px;
+        height: 56px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 0 20px;
+        font-size: 16px;
+        background: var(--white);
+        outline: none;
+    }
+
+        .search-form input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px #2860ed20;
+        }
+
+    .search-form button,
+    .details-button {
+        background: var(--primary);
+        color: var(--white);
+        border: none;
+        border-radius: 13px;
+        padding: 15px 35px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .search-form button:hover,
+        .details-button:hover {
+            background: var(--primary-hover);
+        }
+
+/* Mis solicitudes */
+
+.content h3 {
+    color: var(--primary);
+    font-size: 19px;
+    margin: 0 0 16px 10px;
+}
+
+.request-card {
+    background: var(--white);
+    min-height: 180px;
+    padding: 26px 28px;
+    margin-bottom: 32px;
+    border-radius: 18px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+    .request-card h2 {
+        font-size: 21px;
+        margin: 0 0 5px;
+    }
+
+    .request-card p {
+        color: var(--secondary);
+        margin: 0 0 8px;
+        font-size: 16px;
+    }
+
+    .request-card strong {
+        display: block;
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+.status {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.processing,
+.approved {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.progress-bar {
+    width: 260px;
+    max-width: 45vw;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.details-button {
+    min-width: 160px;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 700px) {
+    .conecta-header {
+        height: auto;
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .main-nav {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .content {
+        margin: 30px auto;
+    }
+
+        .content h1 {
+            font-size: 29px;
+        }
+
+    .request-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .details-button {
+        width: 100%;
+
+        .rejected {
+                background: #fee2e2;
+                color: #b91c1c;
+            }
+        }
+    }
+}

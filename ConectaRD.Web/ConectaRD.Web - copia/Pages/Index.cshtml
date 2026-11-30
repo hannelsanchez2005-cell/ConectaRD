@@ -1,0 +1,101 @@
+﻿
+@page
+@model ConectaRD.Web.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Seguimiento de solicitudes";
+}
+
+<div class="content">
+
+    <h1>Seguimiento de solicitudes</h1>
+
+    <p class="subtitle">
+        Consulte el estado y progreso de sus solicitudes.
+    </p>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    <h3>Mis solicitudes</h3>
+
+    @foreach (var solicitud in Model.Solicitudes)
+    {
+        var claseEstado = solicitud.Estado switch
+        {
+            "Aprobado" => "approved",
+            "Rechazado" => "rejected",
+            _ => "processing"
+        };
+
+        <section class="request-card">
+
+            <div>
+                <h2>@solicitud.NombreTramite</h2>
+
+                <p>Solicitud #@solicitud.NumeroSolicitud</p>
+
+                <strong>Estado actual</strong>
+
+                <span class="status @claseEstado">
+                    @solicitud.Estado
+                </span>
+
+                <div class="progress-container">
+
+                    <div class="progress-bar"
+                         style="width: @(solicitud.Progreso)%">
+                    </div>
+
+                    <span>@solicitud.Progreso%</span>
+
+                </div>
+            </div>
+
+            <div>
+                <form method="post" asp-page-handler="CambiarEstado">
+
+                    <input type="hidden"
+                           name="id"
+                           value="@solicitud.Id" />
+
+                    <select name="nuevoEstado"
+                            class="form-select mb-2">
+
+                        <option value="Pendiente"
+                                selected="@(solicitud.Estado == "Pendiente")">
+                            Pendiente
+                        </option>
+
+                        <option value="En proceso"
+                                selected="@(solicitud.Estado == "En proceso")">
+                            En proceso
+                        </option>
+
+                        <option value="Aprobado"
+                                selected="@(solicitud.Estado == "Aprobado")">
+                            Aprobado
+                        </option>
+
+                        <option value="Rechazado"
+                                selected="@(solicitud.Estado == "Rechazado")">
+                            Rechazado
+                        </option>
+
+                    </select>
+
+                    <button class="details-button" type="submit">
+                        Actualizar estado
+                    </button>
+
+                </form>
+            </div>
+
+        </section>
+    }
+
+</div>
