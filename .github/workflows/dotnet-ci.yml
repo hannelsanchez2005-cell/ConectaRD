@@ -1,0 +1,45 @@
+name: ConectaRD - CI
+
+on:
+  push:
+    branches:
+      - mejora-mantenibilidad-semana-v
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test (.NET 10)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restaurar dependencias
+        run: dotnet restore "ConectaRD.Tests/ConectaRD.Tests - copia/ConectaRD.Tests/ConectaRD.Tests.csproj"
+
+      - name: Compilar solución de pruebas
+        run: dotnet build "ConectaRD.Tests/ConectaRD.Tests - copia/ConectaRD.Tests/ConectaRD.Tests.csproj" --configuration Release --no-restore
+
+      - name: Ejecutar pruebas
+        run: dotnet test "ConectaRD.Tests/ConectaRD.Tests - copia/ConectaRD.Tests/ConectaRD.Tests.csproj" --configuration Release --no-build --logger "trx;LogFileName=conectard-tests.trx"
+
+      - name: Guardar resultados de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-pruebas-conectard
+          path: "**/TestResults/*.trx"
+          if-no-files-found: warn
+          retention-days: 7
