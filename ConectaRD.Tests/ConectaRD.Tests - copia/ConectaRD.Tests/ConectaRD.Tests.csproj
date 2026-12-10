@@ -16,7 +16,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\ConectaRD.Web\ConectaRD.Web.csproj" />
+		<ProjectReference Include="..\..\..\ConectaRD.Web\ConectaRD.Web - copia\ConectaRD.Web.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
