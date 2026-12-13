@@ -85,6 +85,10 @@ El próximo paso es completar la documentación técnica y definir mejor cómo s
 
 Este proyecto forma parte de las actividades de Ingeniería de Software I en la UAPA. Las funciones descritas son parte de la propuesta y no se presentan como funciones ya programadas.
 
+## Control de versiones
+
+Para organizar los cambios del proyecto se utiliza una rama principal llamada `main` y ramas de trabajo independientes. Las modificaciones se registran mediante commits antes de revisar su incorporación a la rama principal.
+
 ## Autor
 
 **Hannel Sánchez**  
